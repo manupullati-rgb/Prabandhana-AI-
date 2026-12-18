@@ -1,0 +1,60 @@
+{
+  "scenario_id": "MERIDIAN-7D-2026-10",
+  "name": "Seven-day critical supplier shutdown",
+  "disruption": {
+    "supplier": "Meridian Components",
+    "location": "Pune",
+    "duration_days": 7,
+    "capacity_during_disruption_units_per_day": 0
+  },
+  "network_echelons": [
+    "Tier 1 supplier",
+    "Tier 2 assembly",
+    "Tier 3 distribution"
+  ],
+  "constraints": {
+    "minimum_fill_rate": 0.9,
+    "alternate_supplier_capacity_units_per_day": 320,
+    "transport_lane_capacity_units_per_day": 500,
+    "maximum_reschedule_days": 3,
+    "inventory_nonnegative": true,
+    "planner_approval_required": true
+  },
+  "cost_assumptions_inr": {
+    "expedite_premium_per_unit": 380,
+    "alternate_source_premium_per_unit": 145,
+    "average_freight_per_unit": 42,
+    "daily_holding_rate": 0.0006,
+    "backorder_penalty_per_unit": 900
+  },
+  "baseline_metrics": {
+    "reorder_rules": {
+      "fill_rate": 0.812,
+      "backorders_units": 2180,
+      "landed_cost_inr": 4080000,
+      "recovery_days": 7,
+      "inventory_days": 23.1,
+      "constraint_violations": 2,
+      "runtime_seconds": 0.4
+    },
+    "optimization_only": {
+      "fill_rate": 0.916,
+      "backorders_units": 1420,
+      "landed_cost_inr": 4310000,
+      "recovery_days": 5,
+      "inventory_days": 19.6,
+      "constraint_violations": 0,
+      "runtime_seconds": 1.8
+    },
+    "multi_agent_coordinator": {
+      "fill_rate": 0.948,
+      "backorders_units": 1080,
+      "landed_cost_inr": 4260000,
+      "recovery_days": 4,
+      "inventory_days": 18.4,
+      "constraint_violations": 0,
+      "runtime_seconds": 2.4
+    }
+  },
+  "reproducibility_note": "UI recalculation is a deterministic illustrative formula, not an LP/MIP solver. Static sample inputs are shipped with this package."
+}
